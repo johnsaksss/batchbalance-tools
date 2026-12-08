@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Electricity Does a Freeze Dryer Use? (Cost)</title>
+<meta name="description" content="How much electricity a freeze dryer uses: the kW x hours x rate math, a free cost calculator, and example cycle costs by candy type.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/freeze-dryer-electricity-cost.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much Electricity Does a Freeze Dryer Use? (Cost)">
+<meta property="og:description" content="The kW x hours x rate math, a free cost calculator, and example cycle costs by candy type.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/freeze-dryer-electricity-cost.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Much Electricity Does a Freeze Dryer Use?",
+  "description": "The kW x hours x rate math behind freeze dryer electricity cost, plus a free calculator and example cycle costs by candy type.",
+  "url": "https://johnsaksss.github.io/batchbalance-tools/freeze-dryer-electricity-cost.html",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Batch & Balance Co",
+    "url": "https://johnsaksss.github.io/batchbalance-tools/index.html"
+  }
+}
+</script>
+</head>
+<body class="candy">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article>
+      <h1>How Much Electricity Does a Freeze Dryer Use?</h1>
+      <div class="byline">Batch &amp; Balance Co</div>
+
+      <p>A home freeze dryer is one of the few pieces of equipment in a freeze-dried candy
+        business that runs for hours — sometimes days — at a stretch. That makes electricity a
+        real, recurring cost per batch, not a rounding error. The math behind it is simple once
+        you know the three numbers that drive it: how many kilowatts the unit draws, how many
+        hours the cycle runs, and what you pay per kilowatt-hour.</p>
+
+      <h2>The formula</h2>
+      <p><code class="formula">electricity cost per batch = kW draw &times; cycle hours &times;
+        $/kWh</code>. Divide that by how many bags the batch produces and you get the
+        electricity cost per bag — the exact line item our
+        <a href="freeze-dried-candy-pricing-calculator.html">pricing calculator</a> uses.</p>
+
+      <p>The two numbers most sellers guess at are the unit's running wattage (check your
+        freeze dryer's spec sheet or manual for average running watts, not just peak/startup
+        watts, and divide by 1000 to get kW) and the cycle length, which depends heavily on
+        what you're drying — see the reference table below.</p>
+
+      <h2>Quick calculator</h2>
+      <p>Enter your own numbers. This updates instantly as you type.</p>
+
+      <form class="calc" id="calc" onsubmit="return false;">
+        <div class="inputs">
+          <fieldset>
+            <legend>Your numbers</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="calcKw">Freeze dryer draw (kW)</label>
+                <input type="number" id="calcKw" value="1.6" step="0.1" min="0">
+                <div class="hint">Average running watts &divide; 1000.</div>
+              </div>
+              <div class="field">
+                <label for="calcRate">Electricity rate ($/kWh)</label>
+                <input type="number" id="calcRate" value="0.16" step="0.01" min="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="calcHours">Cycle length (hours)</label>
+                <input type="number" id="calcHours" value="24" step="1" min="0">
+              </div>
+              <div class="field">
+                <label for="calcBags">Bags per batch</label>
+                <input type="number" id="calcBags" value="36" step="1" min="1">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="results">
+          <div class="card">
+            <h3 style="margin-top:0;">Electricity cost</h3>
+            <table class="breakdown">
+              <tr><td>Cost per batch</td><td class="v" id="outCostBatch">$0.00</td></tr>
+              <tr class="total"><td>Cost per bag</td><td class="v" id="outCostBag">$0.00</td></tr>
+            </table>
+            <p class="hint" style="margin-top:14px;">This is one line item in your true cost per
+              bag. The full <a href="freeze-dried-candy-pricing-calculator.html">pricing
+              calculator</a> also adds candy, packaging, labor, and machine depreciation, then
+              suggests a price at your target margin.</p>
+          </div>
+        </div>
+      </form>
+
+      <h2>Example cycle costs by candy type</h2>
+      <p>Cycle length varies a lot by candy type (full detail in our
+        <a href="freeze-dried-candy-batch-times.html">batch times &amp; temps guide</a>). Using
+        the midpoint of each typical cycle range at an illustrative 1.6&nbsp;kW draw and
+        $0.16/kWh rate, here's roughly what electricity alone costs per batch — use the
+        calculator above with your own machine's draw and local rate for an exact number.</p>
+
+      <table>
+        <thead>
+          <tr><th>Candy type</th><th>Typical cycle length</th><th>Example electricity cost per batch*</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hard candy (Skittles, Jolly Ranchers, etc.)</td><td>2–4 hours</td><td>~$0.77</td></tr>
+          <tr><td>Marshmallow</td><td>6–10 hours</td><td>~$2.05</td></tr>
+          <tr><td>Taffy / caramel</td><td>12–18 hours</td><td>~$3.84</td></tr>
+          <tr><td>Gummies (bears, worms, rings)</td><td>18–24 hours</td><td>~$5.38</td></tr>
+          <tr><td>Dense / sugar-heavy candy</td><td>24–36 hours</td><td>~$7.68</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">*Estimate at the midpoint of the typical cycle range, 1.6&nbsp;kW draw, and
+        $0.16/kWh — an illustrative example, not a measurement of your machine. Swap in your own
+        draw and rate in the calculator above.</p>
+
+      <h2>Why this matters for pricing</h2>
+      <p>A candy that needs a 30-hour cycle instead of a 4-hour one costs meaningfully more in
+        electricity per batch, even though the ingredient cost is identical. Sellers who only
+        count "candy plus a bag" miss this entirely — see our
+        <a href="how-to-price-freeze-dried-candy.html">full pricing guide</a> for every cost a
+        bag actually carries.</p>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How many watts does a home freeze dryer use?</h3>
+      <p>It varies by model and cycle stage (compressor cycling, vacuum pump, heating), so check
+        your unit's spec sheet for average running watts rather than assuming a number. Many home
+        units land somewhere in the 1,200–2,000 watt (1.2–2.0 kW) range while running, but this is
+        model-specific — always verify against your own machine's documentation.</p>
+      <h3>Does a longer cycle always cost more?</h3>
+      <p>Yes, proportionally — the formula is linear in hours. A 24-hour cycle costs twice as
+        much in electricity as a 12-hour cycle at the same kW draw and rate, all else equal.</p>
+      <h3>How do I lower my electricity cost per bag?</h3>
+      <p>The two biggest levers are running a fuller batch (spreading the same electricity cost
+        across more bags) and matching cycle length to what the candy actually needs rather than
+        defaulting to a longer "safe" setting — though never cut a cycle short at the expense of
+        full drying; under-dried candy is a shelf-life and mold risk.</p>
+
+      <div class="cta-block">
+        <h3>Freeze-Dried Candy Business Spreadsheet — $16.99</h3>
+        <p>The full pricing calculator on this site covers candy, packaging, labor, electricity,
+          and machine depreciation in one place. The spreadsheet adds a batch &amp; yield log,
+          candy inventory, sales tracking, market/event profit, and a dashboard — Google Sheets +
+          Excel.</p>
+        <a class="btn" href="https://payhip.com/b/2tMsH?utm_source=organicfunnels&utm_medium=site&utm_content=electricity">Get the spreadsheet</a>
+      </div>
+
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="freeze-dried-candy-pricing-calculator.html">
+          <h3>Freeze-Dried Candy Pricing Calculator</h3>
+          <p>True cost per bag, including electricity, labor, and machine depreciation.</p>
+          <span class="cta">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="freeze-dried-candy-batch-times.html">
+          <h3>Batch Times &amp; Temps by Candy Type</h3>
+          <p>The cycle-length ranges used in this guide, with yield notes per type.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a></li>
+      <li><a href="freeze-dried-candy-batch-times.html">Batch Times</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ids = ["calcKw", "calcRate", "calcHours", "calcBags"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function num(id) {
+    var v = parseFloat(el[id].value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function money(n) {
+    if (!isFinite(n)) return "—";
+    return "$" + n.toFixed(2);
+  }
+
+  function recalc() {
+    var bags = Math.max(1, num("calcBags"));
+    var costBatch = num("calcKw") * num("calcHours") * num("calcRate");
+    var costBag = costBatch / bags;
+    document.getElementById("outCostBatch").textContent = money(costBatch);
+    document.getElementById("outCostBag").textContent = money(costBag);
+  }
+
+  ids.forEach(function (id) { el[id].addEventListener("input", recalc); });
+  recalc();
+})();
+</script>
+
+</body>
+</html>
