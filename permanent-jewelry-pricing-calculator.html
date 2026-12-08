@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permanent Jewelry Pricing Calculator (Free)</title>
+<meta name="description" content="Free permanent jewelry pricing calculator. Get cost per inch, true cost per piece, and a suggested price at your target margin instantly.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/permanent-jewelry-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Permanent Jewelry Pricing Calculator (Free)">
+<meta property="og:description" content="Get cost per inch, true cost per piece, and a suggested price at your target margin instantly.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/permanent-jewelry-pricing-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Permanent Jewelry Pricing Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://johnsaksss.github.io/batchbalance-tools/permanent-jewelry-pricing-calculator.html",
+  "publisher": { "@type": "Organization", "name": "Batch & Balance Co" },
+  "description": "Free calculator for permanent jewelry welders: cost per inch, true cost per piece, and suggested price at target margin."
+}
+</script>
+</head>
+<body class="jewelry">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="eyebrow">Free calculator</div>
+      <h1>Permanent Jewelry Pricing Calculator</h1>
+      <p class="lead">You buy chain by the foot and sell it by the inch — most pricing habits never
+        convert the units properly. Enter your real costs below and get a true cost per piece,
+        updated instantly as you type.</p>
+    </section>
+
+    <section>
+      <form class="calc" id="calc" onsubmit="return false;">
+
+        <div class="inputs">
+
+          <fieldset>
+            <legend>Chain</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="chainCostPerFoot">Chain cost ($ per foot)</label>
+                <input type="number" id="chainCostPerFoot" value="6.00" step="0.01" min="0">
+                <div class="hint">Price you pay per foot of spool chain.</div>
+              </div>
+              <div class="field">
+                <label for="inchesUsed">Inches used per piece</label>
+                <input type="number" id="inchesUsed" value="7" step="0.1" min="0">
+                <div class="hint">Average bracelet ≈ 6–7.5in, anklet ≈ 9–10in, necklace ≈ 14–18in.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Charms, labor &amp; booth</legend>
+            <div class="field">
+              <label for="charmCost">Charm / connector cost per piece ($)</label>
+              <input type="number" id="charmCost" value="1.50" step="0.01" min="0">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="laborMinutes">Welding time per piece (minutes)</label>
+                <input type="number" id="laborMinutes" value="5" step="0.5" min="0">
+              </div>
+              <div class="field">
+                <label for="laborRate">Your labor rate ($/hr)</label>
+                <input type="number" id="laborRate" value="25" step="0.5" min="0">
+              </div>
+            </div>
+            <div class="field">
+              <label for="boothFee">Booth / event fee, allocated per piece ($)</label>
+              <input type="number" id="boothFee" value="2.00" step="0.01" min="0">
+              <div class="hint">Total booth fee for the day ÷ pieces you expect to sell. Use $0 for
+                in-studio appointments with no event fee.</div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Processing fee</legend>
+            <div class="field">
+              <label for="feePct">Card / payment processing fee (%)</label>
+              <input type="number" id="feePct" value="3" step="0.1" min="0" max="95">
+              <div class="hint">Typical card processors run 2.6–3.5%. Marketplace platforms run higher.</div>
+            </div>
+          </fieldset>
+
+        </div>
+
+        <div class="results">
+          <div class="card">
+            <h3 style="margin-top:0;">Your true cost per piece</h3>
+            <table class="breakdown">
+              <tr><td>Chain cost per inch</td><td class="v" id="outCostPerInch">$0.00</td></tr>
+              <tr><td>Chain cost for this piece</td><td class="v" id="outChain">$0.00</td></tr>
+              <tr><td>Charm / connector</td><td class="v" id="outCharm">$0.00</td></tr>
+              <tr><td>Labor</td><td class="v" id="outLabor">$0.00</td></tr>
+              <tr><td>Booth / event fee (allocated)</td><td class="v" id="outBooth">$0.00</td></tr>
+              <tr class="total"><td>True cost per piece</td><td class="v" id="outTrueCost">$0.00</td></tr>
+            </table>
+
+            <div id="breakEvenBox" class="ok">Break-even price: $0.00</div>
+
+            <div class="channel-block">
+              <h4>Suggested price by target margin</h4>
+              <div class="price-grid" id="gridMargin"></div>
+            </div>
+
+            <p class="hint" style="margin-top:14px;">For comparison: permanent jewelry pieces
+              commonly retail for $35–75 depending on chain style, charms, and market. If your
+              suggested price is far outside that range, check your chain cost per foot and the
+              inches used — that's where most pricing mistakes hide.</p>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <section>
+      <div class="cta-block">
+        <h3>This calculator prices one piece. The tracker runs your whole business.</h3>
+        <p>The free tool above is great for quoting a piece on the spot. The
+          <strong>Permanent Jewelry Business Tracker</strong> ($16.99) adds:</p>
+        <ul>
+          <li><strong>Chain inventory by the inch</strong> — buy by the foot, auto-converted,
+            with low-stock reorder flags across gold-filled, sterling, 14k and more</li>
+          <li><strong>Charms &amp; connectors inventory</strong> tracking value and stock</li>
+          <li>A <strong>sales log</strong> and <strong>event/pop-up profit</strong> tab that shows
+            profit per hour by venue, so you know which pop-ups are worth booking</li>
+          <li>A <strong>dashboard</strong> totaling revenue, profit, and avg price automatically</li>
+        </ul>
+        <a class="btn" href="https://payhip.com/b/Myrnj?utm_source=organicfunnels&utm_medium=site&utm_content=jewelry-calculator">Get the Jewelry Tracker — $16.99</a>
+        <p class="fine">Google Sheets + Excel, instant download, lifetime access, no subscription.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="how-to-price-permanent-jewelry.html">
+          <h3>How to Price Permanent Jewelry</h3>
+          <p>The full explanation behind this calculator's numbers.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a></li>
+      <li><a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var MARGINS = [0.50, 0.60, 0.70];
+
+  var ids = ["chainCostPerFoot","inchesUsed","charmCost","laborMinutes","laborRate","boothFee","feePct"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function num(id) {
+    var v = parseFloat(el[id].value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function money(n) {
+    if (!isFinite(n)) return "—";
+    return "$" + n.toFixed(2);
+  }
+
+  function priceAtMargin(trueCost, margin, feeFraction) {
+    var denom = 1 - margin - feeFraction;
+    if (denom <= 0) return NaN;
+    return trueCost / denom;
+  }
+
+  function renderGrid(container, trueCost, feeFraction) {
+    container.innerHTML = "";
+    MARGINS.forEach(function (m) {
+      var price = priceAtMargin(trueCost, m, feeFraction);
+      var tile = document.createElement("div");
+      tile.className = "price-tile";
+      tile.innerHTML = "<div class='m'>" + Math.round(m * 100) + "% margin</div>" +
+        "<div class='p'>" + money(price) + "</div>";
+      container.appendChild(tile);
+    });
+  }
+
+  function recalc() {
+    var costPerInch = num("chainCostPerFoot") / 12;
+    var chainCost = costPerInch * num("inchesUsed");
+    var charmCost = num("charmCost");
+    var laborCost = (num("laborMinutes") / 60) * num("laborRate");
+    var boothCost = num("boothFee");
+
+    var trueCost = chainCost + charmCost + laborCost + boothCost;
+    var feeFraction = num("feePct") / 100;
+
+    document.getElementById("outCostPerInch").textContent = money(costPerInch);
+    document.getElementById("outChain").textContent = money(chainCost);
+    document.getElementById("outCharm").textContent = money(charmCost);
+    document.getElementById("outLabor").textContent = money(laborCost);
+    document.getElementById("outBooth").textContent = money(boothCost);
+    document.getElementById("outTrueCost").textContent = money(trueCost);
+
+    var breakEvenBox = document.getElementById("breakEvenBox");
+    if (feeFraction >= 1) {
+      breakEvenBox.className = "warn";
+      breakEvenBox.textContent = "Processing fee is 100% or more — lower it to see a break-even price.";
+    } else {
+      var breakEven = trueCost / (1 - feeFraction);
+      breakEvenBox.className = "ok";
+      breakEvenBox.textContent = "Break-even price (covers cost + processing fee): " + money(breakEven);
+    }
+
+    renderGrid(document.getElementById("gridMargin"), trueCost, feeFraction);
+  }
+
+  ids.forEach(function (id) { el[id].addEventListener("input", recalc); });
+  recalc();
+})();
+</script>
+
+</body>
+</html>

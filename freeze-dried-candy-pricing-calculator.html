@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeze-Dried Candy Pricing Calculator (Free)</title>
+<meta name="description" content="Free freeze-dried candy pricing calculator. Enter your costs and get true cost per bag plus suggested market, online & wholesale prices instantly.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/freeze-dried-candy-pricing-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freeze-Dried Candy Pricing Calculator (Free)">
+<meta property="og:description" content="Enter your costs and get true cost per bag plus suggested market, online & wholesale prices instantly.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/freeze-dried-candy-pricing-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freeze-Dried Candy Pricing Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://johnsaksss.github.io/batchbalance-tools/freeze-dried-candy-pricing-calculator.html",
+  "publisher": { "@type": "Organization", "name": "Batch & Balance Co" },
+  "description": "Free calculator for freeze-dried candy sellers: true cost per bag and suggested market, online and wholesale prices."
+}
+</script>
+</head>
+<body class="candy">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="eyebrow">Free calculator</div>
+      <h1>Freeze-Dried Candy Pricing Calculator</h1>
+      <p class="lead">Most pricing sheets only count the candy and the bag. This one also counts
+        electricity, machine wear, your labor, and selling fees — the costs that quietly eat
+        profit. Change any field and the results update instantly.</p>
+    </section>
+
+    <section>
+      <form class="calc" id="calc" onsubmit="return false;">
+
+        <div class="inputs">
+
+          <fieldset>
+            <legend>Candy &amp; packaging</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="candyCostPerLb">Candy cost ($ per lb)</label>
+                <input type="number" id="candyCostPerLb" value="7.00" step="0.01" min="0">
+                <div class="hint">What you pay per pound of raw candy, before drying.</div>
+              </div>
+              <div class="field">
+                <label for="gramsPerBag">Candy used per bag (g)</label>
+                <input type="number" id="gramsPerBag" value="28" step="1" min="0">
+                <div class="hint">Raw candy weight that goes into one finished bag.</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="packagingCostPerBag">Packaging cost per bag ($)</label>
+              <input type="number" id="packagingCostPerBag" value="0.45" step="0.01" min="0">
+              <div class="hint">Bag + label + heat-seal, combined.</div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Batch &amp; labor</legend>
+            <div class="field">
+              <label for="bagsPerBatch">Bags produced per batch</label>
+              <input type="number" id="bagsPerBatch" value="36" step="1" min="1">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="laborRate">Your labor rate ($/hr)</label>
+                <input type="number" id="laborRate" value="18" step="0.5" min="0">
+              </div>
+              <div class="field">
+                <label for="laborHours">Hands-on hours per batch</label>
+                <input type="number" id="laborHours" value="1.5" step="0.1" min="0">
+                <div class="hint">Loading, bagging, sealing — not idle dry time.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Electricity &amp; machine wear</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="elecKw">Freeze dryer draw (kW)</label>
+                <input type="number" id="elecKw" value="1.6" step="0.1" min="0">
+                <div class="hint">Check your unit's spec sheet for average running watts.</div>
+              </div>
+              <div class="field">
+                <label for="elecRate">Electricity rate ($/kWh)</label>
+                <input type="number" id="elecRate" value="0.16" step="0.01" min="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="cycleHours">Cycle length (hours)</label>
+                <input type="number" id="cycleHours" value="24" step="1" min="0">
+                <div class="hint">See the <a href="freeze-dried-candy-batch-times.html">batch
+                  times guide</a> for your candy type.</div>
+              </div>
+              <div class="field">
+                <label for="machineDep">Machine depreciation per batch ($)</label>
+                <input type="number" id="machineDep" value="3.00" step="0.1" min="0">
+                <div class="hint">Machine price ÷ expected lifetime batches.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Selling fee</legend>
+            <div class="field">
+              <label for="feePct">Market / booth or online selling fee (%)</label>
+              <input type="number" id="feePct" value="10" step="0.5" min="0" max="95">
+              <div class="hint">Card processing, booth commission, or marketplace fee — whichever
+                applies where you're selling. Wholesale pricing below assumes no selling fee.</div>
+            </div>
+          </fieldset>
+
+        </div>
+
+        <div class="results">
+          <div class="card">
+            <h3 style="margin-top:0;">Your true cost per bag</h3>
+            <table class="breakdown">
+              <tr><td>Candy</td><td class="v" id="outCandy">$0.00</td></tr>
+              <tr><td>Packaging</td><td class="v" id="outPackaging">$0.00</td></tr>
+              <tr><td>Labor</td><td class="v" id="outLabor">$0.00</td></tr>
+              <tr><td>Electricity</td><td class="v" id="outElec">$0.00</td></tr>
+              <tr><td>Machine depreciation</td><td class="v" id="outDep">$0.00</td></tr>
+              <tr class="total"><td>True cost per bag</td><td class="v" id="outTrueCost">$0.00</td></tr>
+            </table>
+
+            <div id="breakEvenBox" class="ok">Break-even price: $0.00</div>
+
+            <div class="channel-block">
+              <h4>Suggested market / online price (after selling fee)</h4>
+              <div class="price-grid" id="gridFeed"></div>
+            </div>
+            <div class="channel-block">
+              <h4>Suggested wholesale price (bulk, no selling fee)</h4>
+              <div class="price-grid" id="gridWholesale"></div>
+            </div>
+            <p class="hint" style="margin-top:14px;">For comparison: typical freeze-dried candy
+              sells for $5–8/bag at markets, $8–12/bag online, and $10–15/bag for artisanal or
+              specialty flavors. If your suggested prices land far outside that range, double-check
+              your inputs — or it may mean your batch size or labor time needs adjusting.</p>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <section>
+      <div class="cta-block">
+        <h3>This calculator does one batch. The spreadsheet runs your whole business.</h3>
+        <p>The free tool above is great for checking a price on the fly. The
+          <strong>Freeze-Dried Candy Business Spreadsheet</strong> ($16.99) adds:</p>
+        <ul>
+          <li>A <strong>batch &amp; yield log</strong> pre-loaded with dry-time and temperature
+            settings for every candy type</li>
+          <li><strong>Candy inventory</strong> with low-stock reorder flags</li>
+          <li>A <strong>sales tracker</strong> and <strong>market/event profit</strong> tab, so you
+            know which markets actually pay</li>
+          <li>A <strong>dashboard</strong> that totals revenue, profit, and profit per bag automatically</li>
+        </ul>
+        <a class="btn" href="https://payhip.com/b/2tMsH?utm_source=organicfunnels&utm_medium=site&utm_content=candy-calculator">Get the Candy Spreadsheet — $16.99</a>
+        <p class="fine">Google Sheets + Excel, instant download, lifetime access, no subscription.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="how-to-price-freeze-dried-candy.html">
+          <h3>How to Price Freeze-Dried Candy</h3>
+          <p>The full explanation behind this calculator's numbers.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+        <a class="tool-card" href="freeze-dried-candy-batch-times.html">
+          <h3>Batch Times &amp; Temps by Candy Type</h3>
+          <p>Dial in cycle hours for the electricity field above.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a></li>
+      <li><a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var GRAMS_PER_LB = 453.59237;
+  var MARGINS = [0.50, 0.60, 0.70];
+
+  var ids = ["candyCostPerLb","gramsPerBag","packagingCostPerBag","bagsPerBatch",
+    "laborRate","laborHours","elecKw","elecRate","cycleHours","machineDep","feePct"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function num(id) {
+    var v = parseFloat(el[id].value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function money(n) {
+    if (!isFinite(n)) return "—";
+    return "$" + n.toFixed(2);
+  }
+
+  function priceAtMargin(trueCost, margin, feeFraction) {
+    var denom = 1 - margin - feeFraction;
+    if (denom <= 0) return NaN;
+    return trueCost / denom;
+  }
+
+  function renderGrid(container, trueCost, feeFraction) {
+    container.innerHTML = "";
+    MARGINS.forEach(function (m) {
+      var price = priceAtMargin(trueCost, m, feeFraction);
+      var tile = document.createElement("div");
+      tile.className = "price-tile";
+      tile.innerHTML = "<div class='m'>" + Math.round(m * 100) + "% margin</div>" +
+        "<div class='p'>" + money(price) + "</div>";
+      container.appendChild(tile);
+    });
+  }
+
+  function recalc() {
+    var bagsPerBatch = Math.max(1, num("bagsPerBatch"));
+
+    var candyCost = (num("candyCostPerLb") / GRAMS_PER_LB) * num("gramsPerBag");
+    var packagingCost = num("packagingCostPerBag");
+    var laborCost = (num("laborRate") * num("laborHours")) / bagsPerBatch;
+    var elecCostBatch = num("elecKw") * num("elecRate") * num("cycleHours");
+    var elecCost = elecCostBatch / bagsPerBatch;
+    var depCost = num("machineDep") / bagsPerBatch;
+
+    var trueCost = candyCost + packagingCost + laborCost + elecCost + depCost;
+    var feeFraction = num("feePct") / 100;
+
+    document.getElementById("outCandy").textContent = money(candyCost);
+    document.getElementById("outPackaging").textContent = money(packagingCost);
+    document.getElementById("outLabor").textContent = money(laborCost);
+    document.getElementById("outElec").textContent = money(elecCost);
+    document.getElementById("outDep").textContent = money(depCost);
+    document.getElementById("outTrueCost").textContent = money(trueCost);
+
+    var breakEvenBox = document.getElementById("breakEvenBox");
+    if (feeFraction >= 1) {
+      breakEvenBox.className = "warn";
+      breakEvenBox.textContent = "Selling fee is 100% or more — lower it to see a break-even price.";
+    } else {
+      var breakEven = trueCost / (1 - feeFraction);
+      breakEvenBox.className = "ok";
+      breakEvenBox.textContent = "Break-even price (covers cost + selling fee): " + money(breakEven);
+    }
+
+    renderGrid(document.getElementById("gridFeed"), trueCost, feeFraction);
+    renderGrid(document.getElementById("gridWholesale"), trueCost, 0);
+  }
+
+  ids.forEach(function (id) { el[id].addEventListener("input", recalc); });
+  recalc();
+})();
+</script>
+
+</body>
+</html>
