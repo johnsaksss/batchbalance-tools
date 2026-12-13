@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Tax on Tips Deduction: 2026 Eligibility and Worksheet</title>
+<meta name="description" content="Who qualifies for the $25,000 tips deduction, how the IRS tipped-occupation list works, where W-2 Box 12 code TP fits, and a Schedule 1-A Part II walk-through with the phase-out math.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/no-tax-on-tips-deduction-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="No Tax on Tips Deduction: 2026 Eligibility and Worksheet">
+<meta property="og:description" content="The occupation list, the $25,000 cap, the MFS and SSN rules, and the Schedule 1-A Part II worksheet explained line by line.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/no-tax-on-tips-deduction-2026.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is the no tax on tips deduction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Up to $25,000 of qualified tips per year, per return, for tax years 2025 through 2028. The cap does not double for joint filers. The deduction phases out by $100 for each complete $1,000 of modified adjusted gross income above $150,000 ($300,000 married filing jointly), disappearing entirely at $400,000 MAGI for a single filer with the full $25,000 of tips." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which tips count as qualified tips?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Per the IRS: voluntary cash or charged tips received from customers or through tip sharing, earned in an occupation on the IRS list of jobs that customarily and regularly received tips on or before December 31, 2024. The list has 81 occupations in eight categories. A mandatory service charge is not a voluntary tip, and tips from an occupation not on the list do not qualify." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find my tips on my W-2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On the 2026 Form W-2, qualified tips you reported to your employer appear in Box 12 under code TP, and Box 14b carries a three-digit Treasury Tipped Occupation Code identifying the tipped work. Schedule 1-A Part II asks for the Box 12 code TP amount per employer. 2025 W-2s did not have these fields, so 2025 filers reconstructed tips from their own records." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do self-employed tips qualify?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, tips received in the course of a trade or business can qualify, but the deduction cannot exceed your net income from that business, and self-employed people in a Specified Service Trade or Business under section 199A (health, law, accounting, consulting, performing arts, athletics, and similar) are not eligible per the IRS." }
+    }
+  ]
+}
+</script>
+</head>
+<body class="budget">
+<div style="background:#064e3b;color:#d1fae5;text-align:center;padding:9px 14px;font-size:14px;font-family:system-ui,sans-serif">🎉 <strong>Launch week:</strong> our new <a href="https://www.etsy.com/listing/4638748180" style="color:#6ee7b7;font-weight:700">2027 Reset Planner Bundle</a> and every spreadsheet in the shop is <strong>25% off through Dec 19</strong> →</div>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article>
+      <h1>The No Tax on Tips Deduction: Who Qualifies and How the Worksheet Actually Works (2026)</h1>
+      <div class="byline">Batch &amp; Balance Co</div>
+
+      <p>"No tax on tips" is the slogan. The reality is an income tax deduction of up to
+        <strong>$25,000 of qualified tips per year</strong>, claimed in Part II of the new
+        <a href="what-is-schedule-1-a.html">Schedule 1-A</a>, available for tax years 2025 through
+        2028 whether or not you itemize. It is real money for servers, bartenders, stylists, and
+        drivers, but the word "qualified" is doing heavy lifting, and the worksheet has rules that
+        quietly zero people out. Here is the whole thing, line by line.</p>
+
+      <h2>First gate: are you eligible at all?</h2>
+      <ul>
+        <li><strong>Your occupation must be on the IRS list.</strong> Only tips earned in an
+          occupation that "customarily and regularly" received tips on or before December 31, 2024
+          qualify. The IRS published the official list (81 occupations, each with a three-digit
+          Treasury Tipped Occupation Code) at
+          <a href="https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-dec-31-2024">irs.gov/TippedOccupations</a>,
+          grouped into eight categories: beverage and food service (codes in the 100s),
+          entertainment and events (200s), hospitality (300s), home services (400s), personal
+          services (500s), personal appearance and wellness (600s), recreation and instruction
+          (700s), and transportation and delivery (800s). Bartenders, wait staff, hotel
+          housekeepers, pet groomers, and delivery drivers are on it. Plenty of jobs that
+          occasionally see tips are not.</li>
+        <li><strong>The tips must be voluntary.</strong> Per the IRS, qualified tips are voluntary
+          cash or charged tips from customers, or amounts received through tip sharing. A mandatory
+          18% service charge your employer adds to large parties is not a voluntary tip.</li>
+        <li><strong>If married, you must file jointly.</strong> Married filing separately cannot
+          claim this deduction, full stop; the schedule says so on its face.</li>
+        <li><strong>You need a Social Security number valid for employment</strong> on the
+          return.</li>
+        <li><strong>Self-employed?</strong> Tips earned in a trade or business can qualify, but
+          the deduction cannot exceed your net income from that business, and per the IRS,
+          self-employed people in a Specified Service Trade or Business under section 199A
+          (health, law, accounting, consulting, performing arts, athletics, and similar) are
+          excluded.</li>
+      </ul>
+
+      <h2>Where your numbers come from</h2>
+      <p>For 2026, your employer does most of the work. The 2026 W-2 reports the cash tips you
+        reported to your employer in <strong>Box 12 under code TP</strong>, and a three-digit
+        occupation code in <strong>Box 14b</strong>. Watch that occupation code: payroll guidance
+        indicates employers use <strong>code 000</strong> when tips came from work outside the
+        listed occupations, which is a signal those tips do not qualify. If the code looks wrong
+        for what you actually do, raise it with payroll before filing season, not after. Our
+        <a href="new-w2-codes-tips-overtime-2026.html">employer-side guide to the new W-2 codes</a>
+        explains how these boxes get filled in.</p>
+      <p>Tips you reported on Form 4137 (unreported tip income) also count: the Schedule 1-A table
+        has you enter, per employer, the larger of the Box 12 code TP amount or the Form 4137
+        amount. Self-employed tips come from the new tip sub-boxes on Forms 1099-NEC, 1099-MISC,
+        and 1099-K, limited to the net profit of the business they came from.</p>
+
+      <h2>The Part II worksheet, in plain English</h2>
+      <ol>
+        <li><strong>Lines 4 and 5:</strong> list each employer and the qualified tips from each
+          W-2 (code TP, or Form 4137 if larger), then total them.</li>
+        <li><strong>Lines 6 and 7:</strong> same exercise for business tips, capped at each
+          business's net profit after allocable deductions.</li>
+        <li><strong>Line 9:</strong> take the smaller of your total qualified tips or
+          <strong>$25,000</strong>. This cap is per return; it does not double on a joint
+          return.</li>
+        <li><strong>Lines 10 to 14, the phase-out:</strong> take your MAGI (Part I, which for most
+          people equals AGI), subtract $150,000 ($300,000 joint), divide what is left by $1,000
+          and round <em>down</em> to a whole number, then multiply by $100.</li>
+        <li><strong>Line 15:</strong> subtract that reduction from line 9. That is your tips
+          deduction.</li>
+      </ol>
+      <p>Worked phase-out: a single filer with $25,000 of qualified tips and $162,500 MAGI is
+        $12,500 over the threshold. Dividing by $1,000 gives 12.5, which rounds down to 12, so the
+        reduction is $1,200 and the deduction is <strong>$23,800</strong>. At $400,000 MAGI the
+        full $25,000 is wiped out entirely. One quirk worth knowing: because the excess rounds
+        down, being $999 over the threshold costs you nothing.</p>
+
+      <h2>What this deduction does not do</h2>
+      <p>It does not touch Social Security or Medicare tax, which still come out of every reported
+        tip. It does not change your paycheck withholding during the year. It does not make tips
+        reportable-optional: you still report all tips as income, and unreported tips remain a
+        compliance problem, not a tax strategy. And it may not change your state income tax at
+        all, since states set their own rules. The benefit arrives on the federal return, on
+        Schedule 1-A, or it does not arrive at all.</p>
+
+      <div class="cta-block">
+        <h3>Tips from your own business? Then quarterly taxes are your problem too</h3>
+        <p>If your tips flow through a 1099 or your own small business, you are the payroll
+          department. The <strong>Quarterly Estimated Tax Calculator</strong> ($12.99, 25% off
+          launch week) takes profit in, applies the 2026 brackets and self-employment tax, checks
+          your safe-harbor target, and hands back a per-quarter payment plan. Every formula
+          machine-verified against IRS figures before listing.</p>
+        <!-- CTA-SWAP: schedule1a-kit -->
+        <a class="btn" href="https://www.etsy.com/listing/4639076303?utm_source=organicfunnels&utm_medium=site&utm_content=tips-deduction-2026">Get it on Etsy</a>
+        <p class="fine">Also on <a href="https://payhip.com/b/baMpz?utm_source=organicfunnels&utm_medium=site&utm_content=tips-deduction-2026">Payhip</a> and
+          <a href="https://clawdbot71.gumroad.com/l/quarterly-tax-calculator?utm_source=organicfunnels&utm_medium=site&utm_content=tips-deduction-2026">Gumroad</a>.
+          Need the record-keeping side handled? The
+          <a href="https://www.etsy.com/listing/4639063176?utm_source=organicfunnels&utm_medium=site&utm_content=tips-deduction-2026-bookkeeping">Small Business Bookkeeping Spreadsheet</a>
+          tracks income and expenses by Schedule C category all year. General information, not tax
+          advice; edge cases belong with a CPA.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <h3>My job tips well but is not on the IRS list. Can I still claim?</h3>
+      <p>No. The list is the gate. Only tips earned in a listed occupation are qualified tips, no
+        matter how customary tipping feels in your line of work.</p>
+      <h3>Do credit card tips count, or only cash?</h3>
+      <p>Both. The IRS definition covers voluntary cash or charged tips, plus amounts received
+        through tip pooling or sharing.</p>
+      <h3>What did 2025 filers do without the W-2 code?</h3>
+      <p>The 2025 W-2 was never updated for the new fields and the IRS waived the related
+        reporting penalties for that year, so 2025 filers leaned on their own tip records and pay
+        stubs. The 2026 W-2, due by February 1, 2027, is the first to carry code TP and the Box
+        14b occupation code.</p>
+      <h3>Does the deduction reduce my self-employment tax?</h3>
+      <p>No. It is an income tax deduction. Self-employment tax is computed separately and is not
+        reduced by Schedule 1-A.</p>
+
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="what-is-schedule-1-a.html">
+          <h3>What Is Schedule 1-A?</h3>
+          <p>All four new deductions, the form's six parts, and the phase-out table.</p>
+          <span class="cta">Read the overview →</span>
+        </a>
+        <a class="tool-card" href="no-tax-on-overtime-deduction-2026.html">
+          <h3>No Tax on Overtime: What Actually Counts</h3>
+          <p>Only the FLSA premium qualifies. Code TT, caps, and phase-outs explained.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+        <a class="tool-card" href="schedule-1-a-worked-example-tips-overtime.html">
+          <h3>Worked Example: Tips + Overtime Return</h3>
+          <p>A bartender's 2026 return with both deductions, computed to the dollar.</p>
+          <span class="cta">See the example →</span>
+        </a>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="what-is-schedule-1-a.html">What Is Schedule 1-A?</a></li>
+      <li><a href="schedule-1-a-worked-example-tips-overtime.html">Schedule 1-A Worked Example</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+</body>
+</html>

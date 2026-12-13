@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule 1-A Worked Example: Tips + Overtime (2026 Return)</title>
+<meta name="description" content="A bartender with $9,500 in tips and $4,500 in overtime pay walks through Schedule 1-A line by line: codes TP and TT, the $11,000 deduction, and the $1,320 of federal tax it saves.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/schedule-1-a-worked-example-tips-overtime.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Schedule 1-A Worked Example: Tips + Overtime (2026 Return)">
+<meta property="og:description" content="One tipped, overtime-working employee's full Schedule 1-A, computed line by line from the W-2 to the final tax savings.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/schedule-1-a-worked-example-tips-overtime.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much tax do the tips and overtime deductions actually save?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The deduction amount times your marginal tax rate. In this worked example, a single bartender with $9,500 of qualified tips and $1,500 of qualified overtime premium deducts $11,000 on Schedule 1-A; in the 12% bracket that saves $1,320 of federal income tax. Social Security, Medicare, and any state tax are unchanged." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which W-2 numbers feed Schedule 1-A?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Box 12 code TP (reported tips) feeds Part II, and Box 12 code TT (qualified overtime premium) feeds Part III. Box 14b carries the Treasury Tipped Occupation Code confirming the tips came from a listed occupation. Regular wages in Box 1 already include tips and overtime; the deduction is claimed on the return, not removed from the paycheck." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the overtime deduction so much smaller than the overtime pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only the premium above the regular rate qualifies. In this example, 150 overtime hours at $30 instead of the $20 regular rate produce $4,500 of overtime pay but only $1,500 of qualified overtime compensation, which is what W-2 code TT reports and what Schedule 1-A deducts." }
+    }
+  ]
+}
+</script>
+</head>
+<body class="budget">
+<div style="background:#064e3b;color:#d1fae5;text-align:center;padding:9px 14px;font-size:14px;font-family:system-ui,sans-serif">🎉 <strong>Launch week:</strong> our new <a href="https://www.etsy.com/listing/4638748180" style="color:#6ee7b7;font-weight:700">2027 Reset Planner Bundle</a> and every spreadsheet in the shop is <strong>25% off through Dec 19</strong> →</div>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article>
+      <h1>Schedule 1-A, Worked Example: A Bartender's 2026 Return With Tips and Overtime</h1>
+      <div class="byline">Batch &amp; Balance Co</div>
+
+      <p>Rules are abstract; a W-2 is not. So here is one tipped, overtime-working employee's 2026
+        federal return, taken through <a href="what-is-schedule-1-a.html">Schedule 1-A</a> line by
+        line. Every figure below was computed by hand and independently re-checked. The
+        assumptions, stated up front: single filer, standard deduction, one job, no other income,
+        federal tax only. Your return will differ; the mechanics will not.</p>
+
+      <h2>Meet the W-2</h2>
+      <p>Maya tends bar. Bartending is on the IRS tipped-occupation list (it sits in the beverage
+        and food service category, the codes starting with 1), so her tips are qualified. Her 2026
+        numbers:</p>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Base wages: 2,000 hours at $20/hour</td><td>$40,000</td></tr>
+          <tr><td>Overtime pay: 150 hours at $30/hour (time-and-a-half)</td><td>$4,500</td></tr>
+          <tr><td>Tips reported to her employer</td><td>$9,500</td></tr>
+          <tr><td><strong>W-2 Box 1 wages (all of the above)</strong></td><td><strong>$54,000</strong></td></tr>
+          <tr><td>Box 12, code TP (reported tips)</td><td>$9,500</td></tr>
+          <tr><td>Box 12, code TT (overtime premium: 150 hours × $10)</td><td>$1,500</td></tr>
+          <tr><td>Box 14b</td><td>Her bartender occupation code</td></tr>
+        </tbody>
+      </table>
+      <p>Two things to absorb before the schedule. First, Box 1 already contains the tips and all
+        the overtime: the deduction happens on the return, not on the paycheck. Second, code TT is
+        $1,500, not $4,500. Only the $10 premium above her $20 regular rate is qualified overtime,
+        which is why the <a href="no-tax-on-overtime-deduction-2026.html">overtime guide</a> calls
+        this the most expensive misunderstanding in the new law. Deducting the full $4,500 would
+        be a $3,000 overclaim.</p>
+
+      <h2>Part I: MAGI</h2>
+      <p>Line 1 asks for adjusted gross income. Maya's only income is the $54,000 of wages, so AGI
+        is $54,000. She has no excluded Puerto Rico, foreign, or American Samoa income, so lines
+        2a through 2e are zero and <strong>line 3, her MAGI, is $54,000</strong>. That is
+        comfortably under the $150,000 phase-out threshold, which will make Parts II and III
+        painless.</p>
+
+      <h2>Part II: the tips deduction</h2>
+      <ul>
+        <li>Line 4: one employer, qualified tips from Box 12 code TP: <strong>$9,500</strong>. She
+          filed no Form 4137, so the column for it is zero and $9,500 carries.</li>
+        <li>Line 5 and line 8: $9,500 (no business tips, so lines 6 and 7 are empty).</li>
+        <li>Line 9: the smaller of $9,500 or $25,000 is <strong>$9,500</strong>.</li>
+        <li>Lines 10 to 12: MAGI $54,000 minus $150,000 is below zero, so the schedule says to
+          skip the reduction entirely.</li>
+        <li><strong>Line 15, qualified tips deduction: $9,500.</strong></li>
+      </ul>
+
+      <h2>Part III: the overtime deduction</h2>
+      <ul>
+        <li>Lines 16 and 17: code TT from her one W-2: <strong>$1,500</strong>.</li>
+        <li>Line 21: the smaller of $1,500 or $12,500 is <strong>$1,500</strong>.</li>
+        <li>Lines 22 to 24: again under the threshold, so no reduction.</li>
+        <li><strong>Line 27, qualified overtime deduction: $1,500.</strong></li>
+      </ul>
+
+      <h2>Part VI: the total, and what it saves</h2>
+      <p>No car loan interest (Part IV) and no senior deduction (Part V), so line 44 adds $9,500
+        and $1,500: <strong>$11,000</strong>, carried to Form 1040 line 13a.</p>
+      <table>
+        <thead>
+          <tr><th></th><th>Without Schedule 1-A</th><th>With Schedule 1-A</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Wages (AGI)</td><td>$54,000</td><td>$54,000</td></tr>
+          <tr><td>Standard deduction (2026, single)</td><td>−$16,100</td><td>−$16,100</td></tr>
+          <tr><td>Schedule 1-A deductions</td><td>−$0</td><td>−$11,000</td></tr>
+          <tr><td>Taxable income</td><td>$37,900</td><td>$26,900</td></tr>
+          <tr><td>Federal income tax (2026 single brackets)</td><td>$4,300</td><td>$2,980</td></tr>
+        </tbody>
+      </table>
+      <p>The tax drop is <strong>$1,320</strong>, which is exactly 12% of $11,000: the whole
+        deduction landed inside her 12% bracket. Both tax figures come from the 2026 single-filer
+        brackets (10% on the first $12,400, then 12%), and note she keeps the full standard
+        deduction alongside Schedule 1-A. What does not change: the 7.65% Social Security and
+        Medicare taxes already withheld on all of it, and whatever her state taxes. "No tax on
+        tips" means, for Maya, about $1,320 back at filing time.</p>
+
+      <h2>What to check on your own version of this</h2>
+      <ol>
+        <li><strong>Your W-2 arrives by February 1, 2027.</strong> Confirm Box 12 shows TP and TT
+          entries if you earned tips or overtime, and that the Box 14b occupation code matches
+          what you actually do. Problems are payroll conversations, best had early; the
+          <a href="new-w2-codes-tips-overtime-2026.html">employer-side guide</a> shows what they
+          are responsible for.</li>
+        <li><strong>If married, you must file jointly</strong> to claim either deduction, and the
+          earner needs a work-valid Social Security number.</li>
+        <li><strong>If MAGI tops $150,000</strong> ($300,000 joint), run the phase-out lines: each
+          deduction shrinks by $100 per complete $1,000 over.
+          The <a href="no-tax-on-tips-deduction-2026.html">tips guide</a> works a phased-out
+          example.</li>
+      </ol>
+
+      <div class="cta-block">
+        <h3>Doing this math for a side business too?</h3>
+        <p>W-2 math is one afternoon a year; self-employment income needs quarterly attention. The
+          <strong>Quarterly Estimated Tax Calculator</strong> ($12.99, 25% off launch week)
+          applies the same 2026 brackets used above, adds self-employment tax, checks safe-harbor
+          rules, and outputs what to pay each quarter. Every formula machine-verified against IRS
+          figures before listing.</p>
+        <!-- CTA-SWAP: schedule1a-kit -->
+        <a class="btn" href="https://www.etsy.com/listing/4639076303?utm_source=organicfunnels&utm_medium=site&utm_content=schedule-1a-example">Get it on Etsy</a>
+        <p class="fine">Also on <a href="https://payhip.com/b/baMpz?utm_source=organicfunnels&utm_medium=site&utm_content=schedule-1a-example">Payhip</a> and
+          <a href="https://clawdbot71.gumroad.com/l/quarterly-tax-calculator?utm_source=organicfunnels&utm_medium=site&utm_content=schedule-1a-example">Gumroad</a>.
+          For the record-keeping side, the
+          <a href="https://www.etsy.com/listing/4639063176?utm_source=organicfunnels&utm_medium=site&utm_content=schedule-1a-example-bookkeeping">Small Business Bookkeeping Spreadsheet</a>
+          tracks everything by Schedule C category. This example is illustrative general
+          information, not tax advice; a CPA should bless anything unusual.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Would Maya's refund actually go up by $1,320?</h3>
+      <p>Her total tax goes down by $1,320. Whether that shows up as a bigger refund or a smaller
+        balance due depends on her withholding during the year, which these deductions do not
+        change.</p>
+      <h3>What if she also had a second tipped job?</h3>
+      <p>Schedule 1-A Part II has rows for up to five employers; she would list each W-2's code TP
+        amount and total them, still subject to the single $25,000 cap and one phase-out based on
+        total MAGI.</p>
+      <h3>What if her employer reported nothing under TP or TT?</h3>
+      <p>For 2026 the W-2 instructions require those entries, so the first stop is payroll. For
+        2025, when the boxes did not exist and the IRS had waived the reporting penalties, filers
+        used their own records; that is a reconstruction job, and worth professional help if real
+        money is involved.</p>
+
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="what-is-schedule-1-a.html">
+          <h3>What Is Schedule 1-A?</h3>
+          <p>All four new deductions, the form's six parts, and the phase-out table.</p>
+          <span class="cta">Read the overview →</span>
+        </a>
+        <a class="tool-card" href="no-tax-on-tips-deduction-2026.html">
+          <h3>No Tax on Tips: Eligibility + Worksheet</h3>
+          <p>The occupation list, the $25,000 cap, and a line-by-line walk-through.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+        <a class="tool-card" href="no-tax-on-overtime-deduction-2026.html">
+          <h3>No Tax on Overtime: What Actually Counts</h3>
+          <p>Only the FLSA premium qualifies. Code TT, caps, and phase-outs explained.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="what-is-schedule-1-a.html">What Is Schedule 1-A?</a></li>
+      <li><a href="no-tax-on-overtime-deduction-2026.html">Overtime Deduction Guide</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+</body>
+</html>
