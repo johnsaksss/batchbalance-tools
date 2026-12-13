@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099-DA vs Your Exchange CSV: Why the Numbers Won't Match</title>
+<meta name="description" content="Your 1099-DA and your exchange's own transaction CSV almost never agree. The real reasons why, from noncovered lots to transfers, and how to reconcile them.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/1099-da-vs-exchange-csv-mismatch.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1099-DA vs Your Exchange CSV: Why the Numbers Won't Match">
+<meta property="og:description" content="Your 1099-DA and your exchange's own CSV almost never agree. The real reasons why, and how to reconcile them.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/1099-da-vs-exchange-csv-mismatch.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why don't my 1099-DA and my exchange CSV match?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The 1099-DA only reports what happened at that one broker, using only the cost basis that broker can verify. Your CSV export often includes transfers, deposits, and activity at other wallets that the broker never saw, plus a different accounting method than whatever generated the 1099-DA figures." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which number should I trust, the 1099-DA or my own CSV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Neither one blindly. The 1099-DA is the number the IRS also receives, so it is the one you reconcile against, but its basis can be missing or wrong for noncovered lots. Your own records are more complete on basis but are not what the IRS was told. The right number is your own reconciliation of the two." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a CSV export show a gain that isn't real?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Some exchange exports count internal transfers, deposits, or wallet-to-wallet moves as if they were taxable sales, which inflates apparent activity. Transfers between wallets you control are not taxable events on their own; only an actual sale, trade, or disposal is." }
+    }
+  ]
+}
+</script>
+</head>
+<body class="budget">
+<div style="background:#064e3b;color:#d1fae5;text-align:center;padding:9px 14px;font-size:14px;font-family:system-ui,sans-serif">🎉 <strong>Launch week:</strong> our new <a href="https://www.etsy.com/listing/4638748180" style="color:#6ee7b7;font-weight:700">2027 Reset Planner Bundle</a> and every spreadsheet in the shop is <strong>25% off through Dec 19</strong> →</div>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article>
+      <h1>1099-DA vs Your Exchange CSV: Why the Numbers Won't Match</h1>
+      <div class="byline">Batch &amp; Balance Co</div>
+
+      <p>Download your exchange's transaction history, pull up the 1099-DA it sent you, and odds
+        are the two documents disagree, on proceeds, on gain, or both. That is not a sign either
+        one is broken. They are built from different scopes and different rules, and the gap
+        between them is exactly where most reconciliation mistakes happen.</p>
+
+      <h2>They are answering different questions</h2>
+      <p>Your exchange's CSV export tries to answer "what happened in this account." Your 1099-DA
+        answers a narrower question: "what sales or dispositions is this broker required to report
+        to the IRS, and what basis can it verify." Those are not the same question, which is why
+        the totals drift apart.</p>
+
+      <h2>Three concrete reasons the numbers diverge</h2>
+      <h3>1. The CSV includes things that are not taxable sales</h3>
+      <p>Deposits, withdrawals, and transfers between wallets you control are not taxable events
+        by themselves. A raw CSV export sometimes lists every movement of an asset, taxable or
+        not, which can make total "activity" look far larger than total taxable gain actually is.</p>
+      <h3>2. The 1099-DA only knows what that broker can verify</h3>
+      <p>A broker reports basis only for assets bought and held continuously at that same broker
+        since acquisition (covered assets). Anything you transferred in, even with a clean paper
+        trail on your end, typically shows up as noncovered, basis blank, on the 1099-DA, while
+        your own CSV or basis log still has the number.</p>
+      <h3>3. Different accounting methods can produce different lot-level numbers</h3>
+      <p>If your exchange's own tax tool defaults to one lot-selection method (like FIFO, first in
+        first out) while you have been tracking specific identification yourself, the same sale
+        can show a different basis and therefore a different gain in each place, even with
+        identical underlying purchase data.</p>
+
+      <h2>How to reconcile the two documents</h2>
+      <ol>
+        <li><strong>Start from the 1099-DA.</strong> It is the number the IRS also received, so
+          every reported line needs an answer, not a dismissal.</li>
+        <li><strong>Cross off the lines where basis is reported and correct.</strong> For covered
+          assets bought and held at that broker the whole time, the form is usually right as
+          issued.</li>
+        <li><strong>Pull your own basis for every noncovered or blank line</strong> from your
+          purchase and transfer records, not from the CSV's own gain calculation, which may use a
+          method that doesn't match yours.</li>
+        <li><strong>Strip non-taxable entries out of the CSV</strong> before comparing totals:
+          transfers and deposits between your own wallets are not sales.</li>
+        <li><strong>Reconcile what's left line by line</strong>, not as one combined total; a
+          single mismatched lot is easier to fix in isolation than inside a blended number.</li>
+      </ol>
+      <p class="hint">A reconciliation that lands on "the two totals now agree, and I can explain
+        every line that didn't start that way" is the actual goal, not forcing the CSV and the
+        1099-DA to match as single numbers, which they were never going to do.</p>
+
+      <div class="cta-block">
+        <h3>A reconciliation tab built for exactly this mismatch</h3>
+        <p>The <strong>Crypto 1099-DA Survival Kit</strong> ($14.99) has a 1099-DA Reconciliation
+          tab where you enter what each broker's form actually reports next to your own per-wallet
+          records, with a Missing Basis Flag column that marks every line where the two disagree,
+          plus a Gain/Loss Summary showing your real number side by side with the blank-box
+          version.</p>
+        <!-- SWAP_CTA_TO_CRYPTO_KIT_URL_WHEN_LIVE -->
+        <a class="btn" href="https://batchandbalanceco.etsy.com?utm_source=organicfunnels&utm_medium=site&utm_content=1099da-vs-csv">Visit the shop on Etsy</a>
+        <p class="fine">Its own listing is going live shortly, so for now this links to the full
+          Batch &amp; Balance Co shop. Need your quarterly tax number too? The
+          <a href="https://www.etsy.com/listing/4639076303?utm_source=organicfunnels&utm_medium=site&utm_content=1099da-vs-csv-taxcalc">Quarterly Estimated Tax Calculator</a>
+          is live now. This kit is an organizer and tracker, not tax advice; talk to a CPA before
+          you file.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Should I just report whatever the CSV's built-in tax summary says?</h3>
+      <p>Not without checking it against the 1099-DA first. Exchange tax summaries are a
+        convenience feature, not a guarantee, especially for assets that moved between wallets.</p>
+      <h3>What if my exchange's CSV doesn't export basis at all?</h3>
+      <p>Keep your own log of what you paid, when, for every lot. A CSV without basis is still
+        useful for the transaction list; the basis has to come from your own records either way.</p>
+      <h3>Is a mismatch itself a red flag to the IRS?</h3>
+      <p>No, the IRS expects you to report your actual gain, not the exact text of the 1099-DA.
+        What matters is being able to explain the difference with real records if asked.</p>
+
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="what-is-form-1099-da.html">
+          <h3>What Is Form 1099-DA?</h3>
+          <p>What the form reports, why part of it may be blank, and what to do with it.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+        <a class="tool-card" href="crypto-cost-basis-wallet-by-wallet-reconciliation.html">
+          <h3>Crypto Cost Basis After the Wallet-by-Wallet Rule</h3>
+          <p>Why basis is tracked per wallet now, and how to reconcile your own records to it.</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+        <a class="tool-card" href="crypto-tax-prep-checklist-2027.html">
+          <h3>Crypto Tax Prep Checklist for 2027</h3>
+          <p>The full filing-season checklist, from wallet list to filed return.</p>
+          <span class="cta">Read the checklist →</span>
+        </a>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="what-is-form-1099-da.html">What Is Form 1099-DA</a></li>
+      <li><a href="crypto-cost-basis-wallet-by-wallet-reconciliation.html">Crypto Cost Basis Reconciliation</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+</body>
+</html>
