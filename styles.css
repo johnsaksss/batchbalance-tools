@@ -26,6 +26,11 @@ body.jewelry {
   --accent-dark: #7a5f15;
 }
 
+body.budget {
+  --accent: #1d7a4c;
+  --accent-dark: #125230;
+}
+
 * { box-sizing: border-box; }
 
 html, body {
