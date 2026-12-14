@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delaware Franchise Tax Calculator: Both Methods, Pay the Lesser (Free)</title>
+<meta name="description" content="Free Delaware franchise tax calculator for domestic corporations. Computes the Authorized Shares Method and the Assumed Par Value Capital Method side by side and shows the lesser — often $400-$800 instead of $85,165.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/delaware-franchise-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Delaware Franchise Tax Calculator: Both Methods, Pay the Lesser (Free)">
+<meta property="og:description" content="Enter authorized shares, gross assets, and issued shares — get both official methods computed and the lesser tax highlighted, with the $50 annual report fee shown separately.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/delaware-franchise-tax-calculator.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Delaware Franchise Tax Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "url": "https://johnsaksss.github.io/batchbalance-tools/delaware-franchise-tax-calculator.html",
+  "publisher": { "@type": "Organization", "name": "Batch & Balance Co" },
+  "description": "Free calculator for domestic Delaware corporations: computes the Authorized Shares Method and the official five-step Assumed Par Value Capital Method and shows the lesser franchise tax."
+}
+</script>
+</head>
+<body class="budget">
+<div style="background:#064e3b;color:#d1fae5;text-align:center;padding:9px 14px;font-size:14px;font-family:system-ui,sans-serif">🎉 <strong>Launch week:</strong> our new <a href="https://www.etsy.com/listing/4638748180" style="color:#6ee7b7;font-weight:700">2027 Reset Planner Bundle</a> and every spreadsheet in the shop is <strong>25% off through Dec 19</strong> →</div>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="eyebrow">Free calculator · domestic Delaware corporations</div>
+      <h1>Delaware Franchise Tax Calculator</h1>
+      <p class="lead">Delaware's December notice is computed on your <em>authorized</em> shares —
+        which is how a startup with 10,000,000 authorized shares sees <strong>$85,165</strong>.
+        The state's own instructions say to use whichever of its two methods results in the
+        <strong>lesser</strong> tax. This calculator runs both: the Authorized Shares Method and
+        the official five-step Assumed Par Value Capital Method. It is preloaded with the classic
+        startup scenario — change any field and both methods recompute instantly.</p>
+    </section>
+
+    <section>
+      <form class="calc" id="calc" onsubmit="return false;">
+
+        <div class="inputs">
+
+          <fieldset>
+            <legend>Authorized shares</legend>
+            <div class="field">
+              <label for="totalAuthorized">Total authorized shares (all classes)</label>
+              <input type="number" id="totalAuthorized" value="10000000" step="1" min="0">
+              <div class="hint">From your certificate of incorporation — shares authorized, not
+                issued. This drives the Authorized Shares Method.</div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Assumed Par Value inputs</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="grossAssets">Total gross assets ($)</label>
+                <input type="number" id="grossAssets" value="1000000" step="1" min="0">
+                <div class="hint">"Total assets" from U.S. Form 1120, Schedule L, for the fiscal
+                  year ending in the report's calendar year.</div>
+              </div>
+              <div class="field">
+                <label for="issuedShares">Total issued shares (incl. treasury)</label>
+                <input type="number" id="issuedShares" value="9000000" step="1" min="0">
+                <div class="hint">All issued shares, including treasury shares — from your cap
+                  table.</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Share classes (authorized shares + par value, up to 5)</legend>
+            <div class="hint" style="margin-bottom:10px;">List each authorized class from your
+          certificate of incorporation. The classes below should add up to your total authorized
+          shares above.</div>
+            <div id="classRows"></div>
+            <button type="button" class="btn" id="addClassBtn" style="margin-top:8px;">+ Add share class</button>
+          </fieldset>
+
+        </div>
+
+        <div class="results">
+          <div class="card">
+            <h3 style="margin-top:0;">Your franchise tax, both methods</h3>
+            <table class="breakdown">
+              <tr><td>Method 1: Authorized Shares Method</td><td class="v" id="outASM">—</td></tr>
+              <tr><td>Method 2: Assumed Par Value Capital Method</td><td class="v" id="outAPV">—</td></tr>
+              <tr class="total"><td>Franchise tax — the lesser method</td><td class="v" id="outLesser">—</td></tr>
+              <tr><td>Annual report filing fee (separate, non-exempt domestic)</td><td class="v">$50.00</td></tr>
+              <tr class="total"><td>Total due with the annual report</td><td class="v" id="outTotal">—</td></tr>
+            </table>
+
+            <div id="verdictBox" class="ok">Enter your numbers to compare both methods.</div>
+
+            <div class="channel-block">
+              <h4>Assumed Par Value working (the official 5 steps)</h4>
+              <table class="breakdown">
+                <tr><td>Assumed par (gross assets ÷ issued shares, 6 decimals)</td><td class="v" id="outAssumedPar">—</td></tr>
+                <tr><td>Assumed par value capital</td><td class="v" id="outCapital">—</td></tr>
+                <tr><td>Rounded up to next $1,000,000 (when over $1M)</td><td class="v" id="outRounded">—</td></tr>
+                <tr><td>× $400 per $1,000,000 (min $400, max $200,000)</td><td class="v" id="outAPV2">—</td></tr>
+              </table>
+            </div>
+
+            <div id="warnBox" class="warn" style="display:none;"></div>
+
+            <p class="hint" style="margin-top:14px;">Brackets and steps per the Delaware Division
+              of Corporations' franchise tax calculation instructions and 8 Del. C. § 503.
+              Authorized Shares Method: $175 for 5,000 shares or fewer; $250 for 5,001–10,000;
+              +$85 per additional 10,000 shares or portion thereof; $200,000 maximum. Assumed Par
+              Value Capital Method: $400 per $1,000,000 or fraction thereof; $400 minimum;
+              $200,000 maximum. <strong>Exception:</strong> a corporation identified as a Large
+              Corporate Filer pays a flat $250,000 and cannot recalculate — this calculator does
+              not apply to those. Due on or before <strong>March 1</strong> (domestic
+              corporations), filed online. This is general information, not tax or legal advice.</p>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <section>
+      <h2>The preloaded example: $85,165 vs $800</h2>
+      <p>The defaults above are the classic venture-backed startup: 10,000,000 authorized shares
+        at $0.0001 par, 9,000,000 issued, $1,000,000 of gross assets.</p>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>Computation</th><th>Tax</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Authorized Shares</td>
+            <td>$250 + $85 × ⌈(10,000,000 − 10,000) ÷ 10,000⌉ = $250 + $85 × 999</td>
+            <td><strong>$85,165</strong></td>
+          </tr>
+          <tr>
+            <td>Assumed Par Value Capital</td>
+            <td>$1,000,000 ÷ 9,000,000 = $0.111111 assumed par; × 10,000,000 shares =
+              $1,111,110 capital; round up to $2,000,000; × $400/$1M</td>
+            <td><strong>$800</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Same company, two legal methods, and the state says pay the lesser. If that company had
+        issued all 10,000,000 of its shares, the capital would be exactly $1,000,000 and the tax
+        the $400 minimum. The full mechanics — and why "less than the assumed par" matters for
+        your par values — are in the
+        <a href="assumed-par-value-method-walkthrough.html">step-by-step walkthrough</a>. Just got
+        the notice and want the story first? Start with
+        <a href="delaware-franchise-tax-85000-notice.html">the $85,165 notice, explained</a>, then
+        check <a href="delaware-franchise-tax-march-1-deadline.html">the March 1 deadline</a>.</p>
+    </section>
+
+    <section>
+      <div class="cta-block">
+        <h3>Delaware is one deadline. The IRS gives you four more a year.</h3>
+        <p>If you pay yourself or run self-employment income alongside the startup, quarterly
+          estimated taxes are the next math problem. The <strong>Quarterly Estimated Tax
+          Calculator</strong> ($12.99, 25% off launch week) turns profit into a quarter-by-quarter
+          payment plan: 2026 brackets and self-employment tax built in, safe-harbor targets, and
+          every formula machine-verified against IRS figures before listing.</p>
+        <!-- CTA-SWAP: de-rescue -->
+        <a class="btn" href="https://www.etsy.com/listing/4639076303?utm_source=organicfunnels&utm_medium=site&utm_content=de-calculator">Get it on Etsy</a>
+        <p class="fine">Also on <a href="https://payhip.com/b/baMpz?utm_source=organicfunnels&utm_medium=site&utm_content=de-calculator">Payhip</a> and
+          <a href="https://clawdbot71.gumroad.com/l/quarterly-tax-calculator?utm_source=organicfunnels&utm_medium=site&utm_content=de-calculator">Gumroad</a>.
+          Need the gross-assets number to be easy to find next year? The
+          <a href="https://www.etsy.com/listing/4639063176?utm_source=organicfunnels&utm_medium=site&utm_content=de-calculator-bookkeeping">Small Business Bookkeeping Spreadsheet</a>
+          keeps a clean ledger your Schedule L can be built from. This page is general information,
+          not tax or legal advice; a CPA is the right call for your specific filing.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="delaware-franchise-tax-85000-notice.html">
+          <h3>The $85,165 Notice, Explained</h3>
+          <p>Why the December notice is so large, and why most startups owe a few hundred dollars.</p>
+          <span class="cta">Read the explainer →</span>
+        </a>
+        <a class="tool-card" href="assumed-par-value-method-walkthrough.html">
+          <h3>Assumed Par Value Method, Step by Step</h3>
+          <p>The official five-step example worked in full, plus where each input comes from.</p>
+          <span class="cta">See the walkthrough →</span>
+        </a>
+        <a class="tool-card" href="quarterly-estimated-tax-due-dates-2027.html">
+          <h3>2027 Quarterly Estimated Tax Due Dates</h3>
+          <p>Every IRS payment date for 2027, plus the underpayment penalty math.</p>
+          <span class="cta">See the dates →</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="delaware-franchise-tax-85000-notice.html">The $85,165 Notice</a></li>
+      <li><a href="assumed-par-value-method-walkthrough.html">Assumed Par Value Walkthrough</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co — tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ===== DE-FT-CORE-BEGIN (pure functions — self-tested against the state's official examples) =====
+
+  // Authorized Shares Method (8 Del. C. § 503; corp.delaware.gov/frtaxcalc):
+  // <=5,000 shares: $175 minimum; 5,001-10,000: $250;
+  // +$85 per additional 10,000 shares or portion thereof; max $200,000.
+  function asmTax(authorized) {
+    if (!(authorized > 0)) return null;
+    var tax;
+    if (authorized <= 5000) {
+      tax = 175;
+    } else if (authorized <= 10000) {
+      tax = 250;
+    } else {
+      tax = 250 + 85 * Math.ceil((authorized - 10000) / 10000);
+    }
+    return Math.min(tax, 200000);
+  }
+
+  // Assumed Par Value Capital Method — the official 5 steps (corp.delaware.gov/frtaxcalc):
+  // 1. assumed par = gross assets / issued shares, carried to 6 decimal places
+  // 2. shares with par < assumed par count at the assumed par
+  // 3. shares with par > assumed par count at their own par
+  // 4. sum = assumed par value capital
+  // 5. round capital UP to the next $1,000,000 when over $1,000,000;
+  //    tax = $400 per $1,000,000 (or fraction thereof); min $400; max $200,000.
+  function apvTax(grossAssets, issuedShares, classes) {
+    if (!(grossAssets > 0) || !(issuedShares > 0)) return null;
+    var assumedPar = Math.round((grossAssets / issuedShares) * 1e6) / 1e6;
+    var capital = 0;
+    var anyShares = false;
+    for (var i = 0; i < classes.length; i++) {
+      var c = classes[i];
+      if (!(c.shares > 0)) continue;
+      anyShares = true;
+      capital += c.par < assumedPar ? c.shares * assumedPar : c.shares * c.par;
+    }
+    if (!anyShares) return null;
+    var roundedCapital = capital > 1000000 ? Math.ceil(capital / 1000000) * 1000000 : capital;
+    var millions = Math.max(1, Math.ceil(capital / 1000000));
+    var tax = Math.max(400, Math.min(400 * millions, 200000));
+    return { assumedPar: assumedPar, capital: capital, roundedCapital: roundedCapital, tax: tax };
+  }
+
+  // ===== DE-FT-CORE-END =====
+
+  var MAX_CLASSES = 5;
+  var rowsEl = document.getElementById("classRows");
+  var rows = [];
+
+  function money(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function moneyWhole(n) {
+    if (n === null || n === undefined || !isFinite(n)) return "—";
+    return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+  function num(input) {
+    var v = parseFloat(input.value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+
+  function addRow(shares, par) {
+    if (rows.length >= MAX_CLASSES) return;
+    var idx = rows.length;
+    var div = document.createElement("div");
+    div.className = "field-row";
+    div.innerHTML =
+      '<div class="field"><label>Class ' + (idx + 1) + ': shares authorized</label>' +
+      '<input type="number" step="1" min="0" value="' + shares + '"></div>' +
+      '<div class="field"><label>Par value per share ($)</label>' +
+      '<input type="number" step="any" min="0" value="' + par + '"></div>';
+    if (idx > 0) {
+      var rm = document.createElement("button");
+      rm.type = "button";
+      rm.textContent = "Remove";
+      rm.style.cssText = "align-self:center;margin-top:18px;background:none;border:1px solid #ccc;border-radius:6px;padding:6px 10px;cursor:pointer;font-size:13px;";
+      rm.addEventListener("click", function () {
+        rowsEl.removeChild(div);
+        rows = rows.filter(function (r) { return r.el !== div; });
+        relabel();
+        recalc();
+      });
+      div.appendChild(rm);
+    }
+    var inputs = div.querySelectorAll("input");
+    inputs[0].addEventListener("input", recalc);
+    inputs[1].addEventListener("input", recalc);
+    rows.push({ el: div, sharesInput: inputs[0], parInput: inputs[1] });
+    rowsEl.appendChild(div);
+  }
+
+  function relabel() {
+    rows.forEach(function (r, i) {
+      r.el.querySelector("label").textContent = "Class " + (i + 1) + ": shares authorized";
+    });
+  }
+
+  document.getElementById("addClassBtn").addEventListener("click", function () {
+    addRow(0, 0);
+    recalc();
+  });
+
+  function recalc() {
+    var authorized = num(document.getElementById("totalAuthorized"));
+    var grossAssets = num(document.getElementById("grossAssets"));
+    var issued = num(document.getElementById("issuedShares"));
+    var classes = rows.map(function (r) {
+      return { shares: num(r.sharesInput), par: num(r.parInput) };
+    });
+
+    var asm = asmTax(authorized);
+    var apv = apvTax(grossAssets, issued, classes);
+
+    document.getElementById("outASM").textContent = money(asm);
+    document.getElementById("outAPV").textContent = apv ? money(apv.tax) : "—";
+    document.getElementById("outAPV2").textContent = apv ? money(apv.tax) : "—";
+    document.getElementById("outAssumedPar").textContent =
+      apv ? "$" + apv.assumedPar.toFixed(6) : "—";
+    document.getElementById("outCapital").textContent = apv ? moneyWhole(apv.capital) : "—";
+    document.getElementById("outRounded").textContent = apv ? moneyWhole(apv.roundedCapital) : "—";
+
+    var verdict = document.getElementById("verdictBox");
+    var lesser = null, label = "";
+    if (asm !== null && apv !== null) {
+      if (apv.tax < asm) { lesser = apv.tax; label = "Assumed Par Value Capital Method"; }
+      else if (asm < apv.tax) { lesser = asm; label = "Authorized Shares Method"; }
+      else { lesser = asm; label = "both methods (they tie)"; }
+      verdict.className = "ok";
+      verdict.textContent = "You pay the lesser: " + money(lesser) + " under the " + label +
+        (asm !== apv.tax ? " — a difference of " + money(Math.abs(asm - apv.tax)) + "." : ".");
+    } else if (asm !== null) {
+      lesser = asm;
+      verdict.className = "warn";
+      verdict.textContent = "Assumed Par Value Method needs gross assets, issued shares, and at " +
+        "least one share class — showing the Authorized Shares Method (" + money(asm) + ") alone.";
+    } else {
+      verdict.className = "warn";
+      verdict.textContent = "Enter your total authorized shares to begin.";
+    }
+
+    document.getElementById("outLesser").textContent = money(lesser);
+    document.getElementById("outTotal").textContent =
+      lesser === null ? "—" : money(lesser + 50);
+
+    var warnBox = document.getElementById("warnBox");
+    var warns = [];
+    var classSum = classes.reduce(function (s, c) { return s + c.shares; }, 0);
+    if (authorized > 0 && classSum > 0 && classSum !== authorized) {
+      warns.push("Your share classes total " + classSum.toLocaleString("en-US") +
+        " shares but the authorized total above says " + authorized.toLocaleString("en-US") +
+        " — both methods should describe the same certificate of incorporation.");
+    }
+    if (issued > 0 && authorized > 0 && issued > authorized) {
+      warns.push("Issued shares exceed authorized shares — double-check the cap table.");
+    }
+    if (warns.length) {
+      warnBox.style.display = "";
+      warnBox.textContent = warns.join(" ");
+    } else {
+      warnBox.style.display = "none";
+    }
+  }
+
+  ["totalAuthorized", "grossAssets", "issuedShares"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", recalc);
+  });
+
+  // Preloaded example: the classic startup — 10,000,000 authorized @ $0.0001 par,
+  // 9,000,000 issued, $1,000,000 gross assets → $85,165 vs $800.
+  addRow(10000000, 0.0001);
+  recalc();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delaware's Assumed Par Value Capital Method: A Step-by-Step Walkthrough</title>
+<meta name="description" content="The official five-step Assumed Par Value Capital Method for Delaware franchise tax, worked in full with the state's own example ($1,600), plus where to find total gross assets (Form 1120 Schedule L) and issued shares.">
+<link rel="canonical" href="https://johnsaksss.github.io/batchbalance-tools/assumed-par-value-method-walkthrough.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Delaware's Assumed Par Value Capital Method: A Step-by-Step Walkthrough">
+<meta property="og:description" content="All five official steps worked with the state's own example, the two inputs people get wrong, and how the recalculation gets filed.">
+<meta property="og:url" content="https://johnsaksss.github.io/batchbalance-tools/assumed-par-value-method-walkthrough.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Delaware's Assumed Par Value Capital Method: A Step-by-Step Walkthrough",
+  "description": "The official five-step Assumed Par Value Capital Method for Delaware corporate franchise tax, worked in full with the state's published example, including where total gross assets and issued shares come from.",
+  "author": { "@type": "Organization", "name": "Batch & Balance Co" },
+  "publisher": { "@type": "Organization", "name": "Batch & Balance Co" }
+}
+</script>
+</head>
+<body class="budget">
+<div style="background:#064e3b;color:#d1fae5;text-align:center;padding:9px 14px;font-size:14px;font-family:system-ui,sans-serif">🎉 <strong>Launch week:</strong> our new <a href="https://www.etsy.com/listing/4638748180" style="color:#6ee7b7;font-weight:700">2027 Reset Planner Bundle</a> and every spreadsheet in the shop is <strong>25% off through Dec 19</strong> →</div>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Batch <span>&amp;</span> Balance Co</a>
+    <nav class="site-nav">
+      <a href="freeze-dried-candy-pricing-calculator.html">Candy Calculator</a>
+      <a href="permanent-jewelry-pricing-calculator.html">Jewelry Calculator</a>
+      <a href="how-to-price-freeze-dried-candy.html">Candy Pricing Guide</a>
+      <a href="freeze-dried-candy-batch-times.html">Batch Times</a>
+      <a href="how-to-price-permanent-jewelry.html">Jewelry Pricing Guide</a>
+      <a href="https://payhip.com/BatchBalanceCo">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article>
+      <h1>The Assumed Par Value Capital Method, Step by Step</h1>
+      <div class="byline">Batch &amp; Balance Co</div>
+
+      <p>This is the method that turns a Delaware franchise tax
+        <a href="delaware-franchise-tax-85000-notice.html">notice of $85,165</a> into a bill of a
+        few hundred dollars for a typical startup. Delaware publishes the algorithm as five exact
+        steps, and publishes a worked example with them. Below is that official example carried
+        through every step, plus the two inputs people most often get wrong. Scope note: this is
+        the franchise tax for <strong>domestic Delaware corporations</strong>, due with the annual
+        report on or before March 1 (foreign corporations file by June 30 with a $250 fee, and
+        LLCs/LPs pay a flat $400 by June 1 with no report at all).</p>
+
+      <p>Prefer to just type your numbers in? The free
+        <a href="delaware-franchise-tax-calculator.html">Delaware franchise tax calculator</a>
+        implements these exact five steps and compares the result against the Authorized Shares
+        Method automatically.</p>
+
+      <h2>The three inputs, and where they come from</h2>
+      <ul>
+        <li><strong>Total gross assets.</strong> Per the state's instructions, total gross assets
+          "shall be those 'total assets' reported on the U.S. Form 1120, Schedule L (Federal
+          Return)" for the fiscal year ending in the calendar year of the report. On Schedule L
+          that is the total-assets line of the balance sheet — not revenue, not net assets. If a
+          bookkeeper closes your year, this number falls straight out of the balance sheet (a
+          clean ledger makes it a 30-second lookup; see our
+          <a href="small-business-bookkeeping-checklist-year-end.html">year-end bookkeeping
+          checklist</a>).</li>
+        <li><strong>Total issued shares — including treasury shares.</strong> The state is
+          explicit: "you must give figures for all issued shares (including treasury shares)."
+          Shares the company bought back and holds in treasury still count as issued for this
+          calculation. Pull it from the cap table, not from memory.</li>
+        <li><strong>Each class of authorized shares and its par value.</strong> From the
+          certificate of incorporation: every class's authorized count and stated par value.</li>
+      </ul>
+
+      <h2>The five official steps</h2>
+      <p>Delaware's published example: a corporation with <strong>1,000,000 shares authorized at
+        $1.00 par</strong> and <strong>250,000 shares authorized at $5.00 par</strong>, with
+        <strong>total gross assets of $1,000,000</strong> and <strong>485,000 issued
+        shares</strong>.</p>
+
+      <h3>Step 1 — compute the "assumed par"</h3>
+      <p>Divide total gross assets by total issued shares, carrying to 6 decimal places.</p>
+      <p><strong>$1,000,000 ÷ 485,000 = $2.061856</strong> — that is the assumed par.</p>
+
+      <h3>Step 2 — shares with par below the assumed par count at the assumed par</h3>
+      <p>Multiply the assumed par by the number of authorized shares whose par value is
+        <em>less than</em> the assumed par. Here the 1,000,000 shares at $1.00 par are below
+        $2.061856, so:</p>
+      <p><strong>1,000,000 × $2.061856 = $2,061,856</strong></p>
+
+      <h3>Step 3 — shares with par above the assumed par count at their own par</h3>
+      <p>Multiply the number of authorized shares whose par value is <em>greater than</em> the
+        assumed par by their respective par value. The 250,000 shares at $5.00 par are above
+        $2.061856, so:</p>
+      <p><strong>250,000 × $5.00 = $1,250,000</strong></p>
+
+      <h3>Step 4 — add them up: the "assumed par value capital"</h3>
+      <p><strong>$2,061,856 + $1,250,000 = $3,311,856</strong></p>
+
+      <h3>Step 5 — round up to the next million, then $400 per million</h3>
+      <p>If the assumed par value capital is over $1,000,000, round it <em>up</em> to the next
+        $1,000,000, divide by $1,000,000, and multiply by $400. Here $3,311,856 rounds up to
+        $4,000,000:</p>
+      <p><strong>$4,000,000 ÷ $1,000,000 × $400 = $1,600</strong> — the tax under this method.
+        The minimum under this method is $400 and the maximum is $200,000 (and the maximum applies
+        to the other method too).</p>
+
+      <h2>Why this usually rescues startups specifically</h2>
+      <p>Notice what drives the number: gross assets and the issued-to-authorized ratio — not the
+        raw authorized share count that produces the
+        <a href="delaware-franchise-tax-85000-notice.html">$85,165 assessment</a>. A pre-revenue
+        startup with $1,000,000 of gross assets, 9,000,000 of its 10,000,000 authorized shares
+        issued, and a $0.0001 par value computes to: assumed par $1,000,000 ÷ 9,000,000 =
+        $0.111111; all shares are below that, so capital = 10,000,000 × $0.111111 = $1,111,110;
+        round up to $2,000,000; tax <strong>$800</strong>. Issue all 10,000,000 shares and the
+        capital is exactly $1,000,000 — not over the million — so the tax is the
+        <strong>$400 minimum</strong>. Two caveats: the result scales with gross assets, so
+        asset-heavy companies can compute higher under this method than under the Authorized
+        Shares Method (you pay whichever is lesser); and a corporation identified as a Large
+        Corporate Filer pays a flat $250,000 that, per the state's FAQ, cannot be
+        recalculated.</p>
+
+      <h2>How the recalculation actually gets filed</h2>
+      <p>There is no separate appeal form. The recalculation happens <em>inside the annual
+        report</em>: per the state's instructions, "you must give figures for all issued shares
+        (including treasury shares) and total gross assets in the spaces provided in your Annual
+        Franchise Tax Report." Delaware has mandated electronic filing of domestic corporations'
+        annual reports — the filing is online-only, through the state's system (your registered
+        agent, who received the December notification, typically provides the link and your file
+        number). Enter the issued shares and gross assets, the system recomputes the tax, and you
+        pay the lesser amount plus the <strong>$50</strong> annual report fee (non-exempt
+        domestic). The report itself also asks for the registered office and agent, the principal
+        place of business, the nature of business, all directors' names and addresses, the signing
+        officer's name, address, and title, and each class's authorized shares and par value.</p>
+      <p>All of it is due <strong>on or before March 1</strong> — for tax year 2026, Monday,
+        March 1, 2027. What happens after that date (a $200 penalty, 1.5% monthly interest on tax
+        and penalty, and eventually a void charter) is covered in the
+        <a href="delaware-franchise-tax-march-1-deadline.html">March 1 deadline guide</a>.</p>
+
+      <div class="cta-block">
+        <h3>Delaware done? The IRS quarterly calendar is the other math founders miss</h3>
+        <p>If you pay yourself or run self-employment income alongside the company, the
+          <strong>Quarterly Estimated Tax Calculator</strong> ($12.99, 25% off launch week) turns
+          profit into a quarter-by-quarter payment plan: 2026 brackets and self-employment tax
+          built in, safe-harbor targets, and every formula machine-verified against IRS figures
+          before listing.</p>
+        <!-- CTA-SWAP: de-rescue -->
+        <a class="btn" href="https://www.etsy.com/listing/4639076303?utm_source=organicfunnels&utm_medium=site&utm_content=de-apv-walkthrough">Get it on Etsy</a>
+        <p class="fine">Also on <a href="https://payhip.com/b/baMpz?utm_source=organicfunnels&utm_medium=site&utm_content=de-apv-walkthrough">Payhip</a> and
+          <a href="https://clawdbot71.gumroad.com/l/quarterly-tax-calculator?utm_source=organicfunnels&utm_medium=site&utm_content=de-apv-walkthrough">Gumroad</a>.
+          And since gross assets come off Schedule L, and Schedule L comes off your books: the
+          <a href="https://www.etsy.com/listing/4639063176?utm_source=organicfunnels&utm_medium=site&utm_content=de-apv-walkthrough-bookkeeping">Small Business Bookkeeping Spreadsheet</a>
+          keeps the ledger those numbers fall out of. This page is general information, not tax or
+          legal advice; a CPA is the right call for your specific filing.</p>
+      </div>
+
+      <h2>Related reading</h2>
+      <div class="grid">
+        <a class="tool-card" href="delaware-franchise-tax-calculator.html">
+          <h3>Delaware Franchise Tax Calculator</h3>
+          <p>These five steps plus the Authorized Shares Method, computed from your numbers.</p>
+          <span class="cta">Open calculator →</span>
+        </a>
+        <a class="tool-card" href="delaware-franchise-tax-85000-notice.html">
+          <h3>The $85,165 Notice, Explained</h3>
+          <p>Why the December notice is so large, and the pay-the-lesser rule behind the fix.</p>
+          <span class="cta">Read the explainer →</span>
+        </a>
+        <a class="tool-card" href="delaware-franchise-tax-march-1-deadline.html">
+          <h3>The March 1 Deadline</h3>
+          <p>What's due, how to file, and what lateness costs month by month.</p>
+          <span class="cta">Check the dates →</span>
+        </a>
+      </div>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="delaware-franchise-tax-calculator.html">DE Franchise Tax Calculator</a></li>
+      <li><a href="delaware-franchise-tax-85000-notice.html">The $85,165 Notice</a></li>
+      <li><a href="https://payhip.com/BatchBalanceCo">Store</a></li>
+    </ul>
+    <div class="made-by">Made by Batch &amp; Balance Co &mdash; tools for small-batch sellers.</div>
+  </div>
+</footer>
+
+</body>
+</html>
